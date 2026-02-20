@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>User App</title>
+<style>
+body{background:#300;color:white;font-family:sans-serif}
+.box{border:2px solid red;border-radius:15px;padding:15px;margin:15px;text-align:center}
+img{width:120px;border-radius:50%;border:3px solid red}
+button{background:red;color:white;padding:12px;width:100%;border:none;border-radius:10px;margin:5px;font-weight:bold}
+</style>
+</head>
+<body>
+
+<div class="box">
+<img id="pimg">
+<h2 id="ptitle"></h2>
+<p id="ptiktok"></p>
+</div>
+
+<div id="list"></div>
+
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+
+<script>
+const firebaseConfig = {
+  apiKey: "AIzaSyALiJ9brhtGYAbdonz-UR3uEdkOsb1BgiM",
+  authDomain: "rifat-mods-ofc-f43f5.firebaseapp.com",
+  databaseURL: "https://rifat-mods-ofc-f43f5-default-rtdb.firebaseio.com",
+  projectId: "rifat-mods-ofc-f43f5",
+  storageBucket: "rifat-mods-ofc-f43f5.firebasestorage.app",
+  messagingSenderId: "107363253557",
+  appId: "1:107363253557:web:4560a7be2a7de97506607c",
+  measurementId: "G-49BBPB2F67"
+};
+
+firebase.initializeApp(firebaseConfig);
+const db=firebase.database();
+
+db.ref("profile").on("value",s=>{
+let d=s.val();
+pimg.src=d.img;
+ptitle.innerText=d.title;
+ptiktok.innerText="TikTok: "+d.tiktok;
+});
+
+db.ref("buttons").on("value",snap=>{
+let html="";
+snap.forEach(s=>{
+ let d=s.val();
+ html+=`<button onclick="go('${d.link}')">⬇ ${d.name}</button>`;
+});
+list.innerHTML=html;
+});
+
+function go(l){
+window.open(l,"_blank");
+}
+</script>
+
+</body>
+</html>
